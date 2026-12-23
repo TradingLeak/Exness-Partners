@@ -64,7 +64,7 @@ struct CommissionPopupView: View {
                     .padding(.vertical, 10)
                     .background(Theme.yellow)
                     .foregroundColor(.black)
-                    .fontWeight(.bold)
+                    .font(.system(size: 16, weight: .bold))
                     .cornerRadius(10)
                 }
                 .padding(.top, 4)

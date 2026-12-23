@@ -144,7 +144,7 @@ struct WalletAccountsResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        accounts = try? container.decodeIfPresent([WalletAccount].self, forKey: .accounts) ?? []
+        accounts = (try? container.decodeIfPresent([WalletAccount].self, forKey: .accounts)) ?? []
     }
 }
 
@@ -261,7 +261,7 @@ struct RewardsResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = try? container.decodeIfPresent([RewardItem].self, forKey: .data)
+        data = (try? container.decodeIfPresent([RewardItem].self, forKey: .data)) ?? []
             ?? container.decodeIfPresent([RewardItem].self, forKey: .results)
             ?? []
         totals = try? container.decodeIfPresent(RewardsTotals.self, forKey: .totals)
@@ -314,7 +314,7 @@ struct ByDayResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = try? container.decodeIfPresent([RewardByDay].self, forKey: .data)
+        data = (try? container.decodeIfPresent([RewardByDay].self, forKey: .data)) ?? []
             ?? container.decodeIfPresent([RewardByDay].self, forKey: .results)
             ?? []
         totals = try? container.decodeIfPresent(RewardsTotals.self, forKey: .totals)
@@ -396,7 +396,7 @@ struct ClientsResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = try? container.decodeIfPresent([ClientItem].self, forKey: .data)
+        data = (try? container.decodeIfPresent([ClientItem].self, forKey: .data)) ?? []
             ?? container.decodeIfPresent([ClientItem].self, forKey: .results)
             ?? []
         totals = try? container.decodeIfPresent(RewardsTotals.self, forKey: .totals)
@@ -445,7 +445,7 @@ struct LinksResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = try? container.decodeIfPresent([PartnerLink].self, forKey: .data)
+        data = (try? container.decodeIfPresent([PartnerLink].self, forKey: .data)) ?? []
             ?? container.decodeIfPresent([PartnerLink].self, forKey: .results)
             ?? []
         total = try? container.decodeIfPresent(FlexValue.self, forKey: .total)?.int
@@ -501,7 +501,7 @@ struct CampaignLink: Decodable {
         link = try? container.decodeIfPresent(FlexValue.self, forKey: .link)?.string
         platform = try? container.decodeIfPresent(FlexValue.self, forKey: .platform)?.string
         os = try? container.decodeIfPresent(FlexValue.self, forKey: .os)?.string
-        tags = try? container.decodeIfPresent([String].self, forKey: .tags)
+        tags = (try? container.decodeIfPresent([String].self, forKey: .tags)) ?? []
         linkCode = try? container.decodeIfPresent(FlexValue.self, forKey: .linkCode)?.string
         isBlocked = try? container.decodeIfPresent(FlexValue.self, forKey: .isBlocked)?.bool
         isCustom = try? container.decodeIfPresent(FlexValue.self, forKey: .isCustom)?.bool
@@ -541,7 +541,7 @@ struct Campaign: Decodable, Identifiable {
         linkCode = try? container.decodeIfPresent(FlexValue.self, forKey: .linkCode)?.string
         created = try? container.decodeIfPresent(FlexValue.self, forKey: .created)?.string
         rewardSchema = try? container.decodeIfPresent(FlexValue.self, forKey: .rewardSchema)?.string
-        links = try? container.decodeIfPresent([CampaignLink].self, forKey: .links)
+        links = (try? container.decodeIfPresent([CampaignLink].self, forKey: .links)) ?? []
     }
 
     var id: String { campaignCode ?? title ?? UUID().uuidString }
@@ -556,7 +556,7 @@ struct CampaignsResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = try? container.decodeIfPresent([Campaign].self, forKey: .data)
+        data = (try? container.decodeIfPresent([Campaign].self, forKey: .data)) ?? []
             ?? container.decodeIfPresent([Campaign].self, forKey: .results)
             ?? []
     }
@@ -615,7 +615,7 @@ struct RebateGroupsResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = try? container.decodeIfPresent([RebateGroup].self, forKey: .data)
+        data = (try? container.decodeIfPresent([RebateGroup].self, forKey: .data)) ?? []
             ?? container.decodeIfPresent([RebateGroup].self, forKey: .results)
             ?? []
     }
@@ -689,7 +689,7 @@ struct AutoRebatesResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = try? container.decodeIfPresent([AutoRebate].self, forKey: .data)
+        data = (try? container.decodeIfPresent([AutoRebate].self, forKey: .data)) ?? []
             ?? container.decodeIfPresent([AutoRebate].self, forKey: .results)
             ?? []
     }
@@ -710,7 +710,7 @@ struct AffiliationResponse: Decodable {
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
         affiliation = try? container.decodeIfPresent(FlexValue.self, forKey: .affiliation)?.bool
-        accounts = try? container.decodeIfPresent([String].self, forKey: .accounts)
+        accounts = (try? container.decodeIfPresent([String].self, forKey: .accounts)) ?? []
         clientUid = try? container.decodeIfPresent(FlexValue.self, forKey: .clientUid)?.string
     }
 }

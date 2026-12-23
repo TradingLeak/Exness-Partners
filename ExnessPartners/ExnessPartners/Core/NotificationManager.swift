@@ -1,4 +1,5 @@
 import Foundation
+import UIKit
 import UserNotifications
 
 /// Local notification helper — used to alert the user the moment a new
@@ -58,6 +59,12 @@ enum NotificationManager {
     }
 
     static func clearBadge() {
-        UNUserNotificationCenter.current().setBadgeCount(0) { _ in }
+        if #available(iOS 16.0, *) {
+            UNUserNotificationCenter.current().setBadgeCount(0) { _ in }
+        } else {
+            DispatchQueue.main.async {
+                UIApplication.shared.applicationIconBadgeNumber = 0
+            }
+        }
     }
 }

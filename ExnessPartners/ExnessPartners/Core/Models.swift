@@ -261,8 +261,8 @@ struct RewardsResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = (try? container.decodeIfPresent([RewardItem].self, forKey: .data)) ?? []
-            ?? container.decodeIfPresent([RewardItem].self, forKey: .results)
+        data = (try? container.decodeIfPresent([RewardItem].self, forKey: .data))
+            ?? (try? container.decodeIfPresent([RewardItem].self, forKey: .results))
             ?? []
         totals = try? container.decodeIfPresent(RewardsTotals.self, forKey: .totals)
     }
@@ -314,8 +314,8 @@ struct ByDayResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = (try? container.decodeIfPresent([RewardByDay].self, forKey: .data)) ?? []
-            ?? container.decodeIfPresent([RewardByDay].self, forKey: .results)
+        data = (try? container.decodeIfPresent([RewardByDay].self, forKey: .data))
+            ?? (try? container.decodeIfPresent([RewardByDay].self, forKey: .results))
             ?? []
         totals = try? container.decodeIfPresent(RewardsTotals.self, forKey: .totals)
     }
@@ -396,8 +396,8 @@ struct ClientsResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = (try? container.decodeIfPresent([ClientItem].self, forKey: .data)) ?? []
-            ?? container.decodeIfPresent([ClientItem].self, forKey: .results)
+        data = (try? container.decodeIfPresent([ClientItem].self, forKey: .data))
+            ?? (try? container.decodeIfPresent([ClientItem].self, forKey: .results))
             ?? []
         totals = try? container.decodeIfPresent(RewardsTotals.self, forKey: .totals)
     }
@@ -445,8 +445,8 @@ struct LinksResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = (try? container.decodeIfPresent([PartnerLink].self, forKey: .data)) ?? []
-            ?? container.decodeIfPresent([PartnerLink].self, forKey: .results)
+        data = (try? container.decodeIfPresent([PartnerLink].self, forKey: .data))
+            ?? (try? container.decodeIfPresent([PartnerLink].self, forKey: .results))
             ?? []
         total = try? container.decodeIfPresent(FlexValue.self, forKey: .total)?.int
     }
@@ -556,8 +556,8 @@ struct CampaignsResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = (try? container.decodeIfPresent([Campaign].self, forKey: .data)) ?? []
-            ?? container.decodeIfPresent([Campaign].self, forKey: .results)
+        data = (try? container.decodeIfPresent([Campaign].self, forKey: .data))
+            ?? (try? container.decodeIfPresent([Campaign].self, forKey: .results))
             ?? []
     }
 }
@@ -615,8 +615,8 @@ struct RebateGroupsResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = (try? container.decodeIfPresent([RebateGroup].self, forKey: .data)) ?? []
-            ?? container.decodeIfPresent([RebateGroup].self, forKey: .results)
+        data = (try? container.decodeIfPresent([RebateGroup].self, forKey: .data))
+            ?? (try? container.decodeIfPresent([RebateGroup].self, forKey: .results))
             ?? []
     }
 }
@@ -689,8 +689,8 @@ struct AutoRebatesResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = (try? container.decodeIfPresent([AutoRebate].self, forKey: .data)) ?? []
-            ?? container.decodeIfPresent([AutoRebate].self, forKey: .results)
+        data = (try? container.decodeIfPresent([AutoRebate].self, forKey: .data))
+            ?? (try? container.decodeIfPresent([AutoRebate].self, forKey: .results))
             ?? []
     }
 }

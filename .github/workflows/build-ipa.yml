@@ -35,13 +35,22 @@ jobs:
 
       - name: Build app (unsigned)
         run: |
+          set +e
           xcodebuild -project ExnessPartners.xcodeproj \
             -scheme ExnessPartners \
             -configuration Release \
             -destination 'generic/platform=iOS' \
             -derivedDataPath build \
             CODE_SIGNING_ALLOWED=NO \
-            build
+            build 2>&1 | tee build.log
+          status=${PIPESTATUS[0]}
+          if [ $status -ne 0 ]; then
+            # Surface compile errors as workflow annotations (readable via Checks API).
+            grep -E "error: " build.log | awk '!seen[$0]++' | head -30 | while IFS= read -r line; do
+              echo "::error title=xcodebuild::$(echo "$line" | tr '\n' ' ' | cut -c1-4000)"
+            done
+            exit $status
+          fi
 
       - name: Package IPA
         run: |

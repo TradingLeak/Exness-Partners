@@ -66,9 +66,17 @@
 		518DA81DB9B99529C0C0AEBE = {
 			isa = PBXGroup;
 			children = (
-				FB64C3EE77908FE6AB19316B /* ExnessPartners */,
+				AA6BFFB7A0EE8113ADA6A727 /* ExnessPartners */,
 				547D009064F7C3F13BEF3460 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		AA6BFFB7A0EE8113ADA6A727 /* ExnessPartners */ = {
+			isa = PBXGroup;
+			children = (
+				FB64C3EE77908FE6AB19316B /* ExnessPartners */,
+			);
+			path = ExnessPartners;
 			sourceTree = "<group>";
 		};
 		FB64C3EE77908FE6AB19316B /* ExnessPartners */ = {
@@ -356,7 +364,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = ExnessPartners/Info.plist;
+				INFOPLIST_FILE = ExnessPartners/ExnessPartners/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
@@ -380,7 +388,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = ExnessPartners/Info.plist;
+				INFOPLIST_FILE = ExnessPartners/ExnessPartners/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

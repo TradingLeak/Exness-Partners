@@ -47,6 +47,7 @@ def main():
     project_id = uid("project", "ExnessPartners.xcodeproj")
     main_group_id = uid("group", "main")
     products_group_id = uid("group", "products")
+    src_outer_group_id = uid("group", "ExnessPartners-outer")
     src_group_id = uid("group", "ExnessPartners")
     app_group_id = uid("group", "App")
     core_group_id = uid("group", "Core")
@@ -142,9 +143,19 @@ def main():
         f"\t\t{main_group_id} = {{\n"
         f"\t\t\tisa = PBXGroup;\n"
         f"\t\t\tchildren = (\n"
-        f"\t\t\t\t{src_group_id} /* ExnessPartners */,\n"
+        f"\t\t\t\t{src_outer_group_id} /* ExnessPartners */,\n"
         f"\t\t\t\t{products_group_id} /* Products */,\n"
         f"\t\t\t);\n"
+        f"\t\t\tsourceTree = \"<group>\";\n"
+        f"\t\t}};"
+    )
+    groups.append(
+        f"\t\t{src_outer_group_id} /* ExnessPartners */ = {{\n"
+        f"\t\t\tisa = PBXGroup;\n"
+        f"\t\t\tchildren = (\n"
+        f"\t\t\t\t{src_group_id} /* ExnessPartners */,\n"
+        f"\t\t\t);\n"
+        f"\t\t\tpath = ExnessPartners;\n"
         f"\t\t\tsourceTree = \"<group>\";\n"
         f"\t\t}};"
     )
@@ -355,7 +366,7 @@ def main():
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = "";
 				GENERATE_INFOPLIST_FILE = NO;
-				INFOPLIST_FILE = ExnessPartners/Info.plist;
+				INFOPLIST_FILE = ExnessPartners/ExnessPartners/Info.plist;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",

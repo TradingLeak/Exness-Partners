@@ -15,6 +15,7 @@ struct LinksView: View {
     @State private var copiedMessage: String?
     @State private var affiliationEmail: String = ""
     @State private var affiliationResult: String?
+    @State private var shareURL: URL?
 
     var body: some View {
         NavigationView {
@@ -46,6 +47,14 @@ struct LinksView: View {
             .navigationBarTitleDisplayMode(.large)
             .refreshable { await loadData() }
             .task { await loadData() }
+            .sheet(isPresented: Binding(
+                get: { shareURL != nil },
+                set: { if !$0 { shareURL = nil } }
+            )) {
+                if let url = shareURL {
+                    ShareSheet(items: [url])
+                }
+            }
         }
     }
 
@@ -70,7 +79,9 @@ struct LinksView: View {
                             .foregroundColor(.black)
                             .cornerRadius(8)
                         if let url = URL(string: link) {
-                            ShareLink(item: url) {
+                            Button {
+                                shareURL = url
+                            } label: {
                                 Label("Chia sẻ", systemImage: "square.and.arrow.up")
                                     .font(.subheadline)
                             }
@@ -299,4 +310,15 @@ struct LinksView: View {
             errorMessage = error.localizedDescription
         }
     }
+}
+
+/// UIActivityViewController wrapper (ShareLink requires iOS 16).
+struct ShareSheet: UIViewControllerRepresentable {
+    let items: [Any]
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: items, applicationActivities: nil)
+    }
+
+    func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }

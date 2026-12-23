@@ -105,8 +105,7 @@ struct RewardsHistoryView: View {
                     rangeDays = days
                     Task { await loadData(reset: true) }
                 }
-                .font(.caption)
-                .fontWeight(rangeDays == days ? .bold : .regular)
+                .font(.system(size: 13, weight: rangeDays == days ? .bold : .regular))
                 .padding(.horizontal, 10)
                 .padding(.vertical, 6)
                 .background(rangeDays == days ? Theme.yellow : Color.white.opacity(0.08))

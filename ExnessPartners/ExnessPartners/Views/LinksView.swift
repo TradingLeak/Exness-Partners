@@ -71,8 +71,7 @@ struct LinksView: View {
                         .textSelection(.enabled)
                     HStack(spacing: 10) {
                         Button("Sao chép") { copyToClipboard(link) }
-                            .font(.subheadline)
-                            .fontWeight(.semibold)
+                            .font(.system(size: 15, weight: .semibold))
                             .padding(.horizontal, 16)
                             .padding(.vertical, 8)
                             .background(Theme.yellow)
@@ -162,8 +161,7 @@ struct LinksView: View {
                     Button("Kiểm tra") {
                         Task { await checkAffiliation() }
                     }
-                    .font(.subheadline)
-                    .fontWeight(.semibold)
+                    .font(.system(size: 15, weight: .semibold))
                     .padding(.horizontal, 14)
                     .padding(.vertical, 10)
                     .background(Theme.yellow)

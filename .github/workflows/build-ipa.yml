@@ -12,7 +12,7 @@ permissions:
 jobs:
   build:
     name: Build & package IPA
-    runs-on: macos-14
+    runs-on: macos-latest
 
     steps:
       - name: Checkout
@@ -20,9 +20,16 @@ jobs:
 
       - name: Select Xcode
         run: |
-          sudo xcode-select -s /Applications/Xcode_16.2.app 2>/dev/null \
-            || sudo xcode-select -s /Applications/Xcode_16.1.app 2>/dev/null \
-            || sudo xcode-select -s /Applications/Xcode.app
+          # Pick the newest installed Xcode (16.x preferred, fall back to default).
+          for v in 16.4 16.3 16.2 16.1 16.0 15.4 15.3 15.2; do
+            if [ -d "/Applications/Xcode_${v}.app" ]; then
+              sudo xcode-select -s "/Applications/Xcode_${v}.app"
+              echo "Using Xcode ${v}"
+              xcodebuild -version
+              exit 0
+            fi
+          done
+          echo "Using default Xcode"
           xcodebuild -version
 
       - name: Build app (unsigned)

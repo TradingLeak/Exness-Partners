@@ -152,7 +152,7 @@ struct LinksView: View {
                 HStack {
                     TextField("Email client", text: $affiliationEmail)
                         .keyboardType(.emailAddress)
-                        .textContentType(.email)
+                        .textContentType(.emailAddress)
                         .autocorrectionDisabled(true)
                         .textInputAutocapitalization(.never)
                         .padding(10)

@@ -58,7 +58,7 @@ struct LoginView: View {
             VStack(spacing: 16) {
                 TextField("Email Exness Partners", text: $email)
                     .keyboardType(.emailAddress)
-                    .textContentType(.email)
+                    .textContentType(.emailAddress)
                     .autocorrectionDisabled(true)
                     .textInputAutocapitalization(.never)
                     .padding(12)

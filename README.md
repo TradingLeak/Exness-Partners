@@ -56,6 +56,11 @@ Tài liệu đầy đủ: https://my.exnessaffiliates.com/api/schema/
 
 > File IPA được build không ký (unsigned) + ký ad-hoc. GBox/Sideloadly/AltStore đều cài được.
 > Nếu bạn có Apple Developer account, có thể mở project bằng Xcode và Archive để ký chính thức.
+>
+> **Lưu ý (12/2026):** GitHub đang thiếu hụt macOS runner — job build có thể bị hủy sau 15 phút
+> chờ mà chưa chạy ("not acquired by Runner"). Workflow `rerun-unacquired.yml` sẽ tự chạy lại
+> các job bị hủy vì lý do này; nếu build fail liên tục, hãy **Re-run** job đó hoặc chạy lại
+> workflow **Build IPA** sau 15–30 phút.
 
 ## Cài đặt & sử dụng
 

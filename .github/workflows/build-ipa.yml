@@ -12,7 +12,8 @@ permissions:
 jobs:
   build:
     name: Build & package IPA
-    runs-on: macos-latest
+    # macos-14 was retired Nov 2026; macos-15 is the current stable arm64 image.
+    runs-on: macos-15
 
     steps:
       - name: Checkout

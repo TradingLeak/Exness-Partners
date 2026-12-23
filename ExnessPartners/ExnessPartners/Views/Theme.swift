@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 /// Exness-inspired dark theme: black background, Exness yellow accent.
 enum Theme {

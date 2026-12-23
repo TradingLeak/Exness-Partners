@@ -126,12 +126,12 @@ struct WalletAccount: Decodable, Identifiable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        id = try container.decodeIfPresent(FlexValue.self, forKey: .id)?.string
-        name = try container.decodeIfPresent(FlexValue.self, forKey: .name)?.string
-        currency = try container.decodeIfPresent(FlexValue.self, forKey: .currency)?.string
-        balance = try container.decodeIfPresent(FlexValue.self, forKey: .balance)?.double
-        type = try container.decodeIfPresent(FlexValue.self, forKey: .type)?.string
-        reservedRebatesAmount = try container.decodeIfPresent(FlexValue.self, forKey: .reservedRebatesAmount)?.double
+        id = try? container.decodeIfPresent(FlexValue.self, forKey: .id)?.string
+        name = try? container.decodeIfPresent(FlexValue.self, forKey: .name)?.string
+        currency = try? container.decodeIfPresent(FlexValue.self, forKey: .currency)?.string
+        balance = try? container.decodeIfPresent(FlexValue.self, forKey: .balance)?.double
+        type = try? container.decodeIfPresent(FlexValue.self, forKey: .type)?.string
+        reservedRebatesAmount = try? container.decodeIfPresent(FlexValue.self, forKey: .reservedRebatesAmount)?.double
     }
 }
 
@@ -144,7 +144,7 @@ struct WalletAccountsResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        accounts = try container.decodeIfPresent([WalletAccount].self, forKey: .accounts) ?? []
+        accounts = try? container.decodeIfPresent([WalletAccount].self, forKey: .accounts) ?? []
     }
 }
 
@@ -192,24 +192,24 @@ struct RewardItem: Decodable, Identifiable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        id = try container.decodeIfPresent(FlexValue.self, forKey: .id)?.int
-        rewardDate = try container.decodeIfPresent(FlexValue.self, forKey: .rewardDate)?.string
-        rewardDatetime = try container.decodeIfPresent(FlexValue.self, forKey: .rewardDatetime)?.string
-        partnerAccount = try container.decodeIfPresent(FlexValue.self, forKey: .partnerAccount)?.string
-        clientAccountType = try container.decodeIfPresent(FlexValue.self, forKey: .clientAccountType)?.string
-        country = try container.decodeIfPresent(FlexValue.self, forKey: .country)?.string
-        platform = try container.decodeIfPresent(FlexValue.self, forKey: .platform)?.string
-        clientUid = try container.decodeIfPresent(FlexValue.self, forKey: .clientUid)?.string
-        currency = try container.decodeIfPresent(FlexValue.self, forKey: .currency)?.string
-        volumeLots = try container.decodeIfPresent(FlexValue.self, forKey: .volumeLots)?.double
-        volumeMlnUsd = try container.decodeIfPresent(FlexValue.self, forKey: .volumeMlnUsd)?.double
-        reward = try container.decodeIfPresent(FlexValue.self, forKey: .reward)?.double
-        rewardUsd = try container.decodeIfPresent(FlexValue.self, forKey: .rewardUsd)?.double
-        ordersCount = try container.decodeIfPresent(FlexValue.self, forKey: .ordersCount)?.int
-        rewardOrder = try container.decodeIfPresent(FlexValue.self, forKey: .rewardOrder)?.string
-        partnerAccountName = try container.decodeIfPresent(FlexValue.self, forKey: .partnerAccountName)?.string
-        clientAccount = try container.decodeIfPresent(FlexValue.self, forKey: .clientAccount)?.string
-        linkCode = try container.decodeIfPresent(FlexValue.self, forKey: .linkCode)?.string
+        id = try? container.decodeIfPresent(FlexValue.self, forKey: .id)?.int
+        rewardDate = try? container.decodeIfPresent(FlexValue.self, forKey: .rewardDate)?.string
+        rewardDatetime = try? container.decodeIfPresent(FlexValue.self, forKey: .rewardDatetime)?.string
+        partnerAccount = try? container.decodeIfPresent(FlexValue.self, forKey: .partnerAccount)?.string
+        clientAccountType = try? container.decodeIfPresent(FlexValue.self, forKey: .clientAccountType)?.string
+        country = try? container.decodeIfPresent(FlexValue.self, forKey: .country)?.string
+        platform = try? container.decodeIfPresent(FlexValue.self, forKey: .platform)?.string
+        clientUid = try? container.decodeIfPresent(FlexValue.self, forKey: .clientUid)?.string
+        currency = try? container.decodeIfPresent(FlexValue.self, forKey: .currency)?.string
+        volumeLots = try? container.decodeIfPresent(FlexValue.self, forKey: .volumeLots)?.double
+        volumeMlnUsd = try? container.decodeIfPresent(FlexValue.self, forKey: .volumeMlnUsd)?.double
+        reward = try? container.decodeIfPresent(FlexValue.self, forKey: .reward)?.double
+        rewardUsd = try? container.decodeIfPresent(FlexValue.self, forKey: .rewardUsd)?.double
+        ordersCount = try? container.decodeIfPresent(FlexValue.self, forKey: .ordersCount)?.int
+        rewardOrder = try? container.decodeIfPresent(FlexValue.self, forKey: .rewardOrder)?.string
+        partnerAccountName = try? container.decodeIfPresent(FlexValue.self, forKey: .partnerAccountName)?.string
+        clientAccount = try? container.decodeIfPresent(FlexValue.self, forKey: .clientAccount)?.string
+        linkCode = try? container.decodeIfPresent(FlexValue.self, forKey: .linkCode)?.string
     }
 
     var date: Date? {
@@ -242,12 +242,12 @@ struct RewardsTotals: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        count = try container.decodeIfPresent(FlexValue.self, forKey: .count)?.int
-        volumeMlnUsd = try container.decodeIfPresent(FlexValue.self, forKey: .volumeMlnUsd)?.double
-        volumeLots = try container.decodeIfPresent(FlexValue.self, forKey: .volumeLots)?.double
-        reward = try container.decodeIfPresent(FlexValue.self, forKey: .reward)?.double
-        rewardUsd = try container.decodeIfPresent(FlexValue.self, forKey: .rewardUsd)?.double
-        ordersCount = try container.decodeIfPresent(FlexValue.self, forKey: .ordersCount)?.int
+        count = try? container.decodeIfPresent(FlexValue.self, forKey: .count)?.int
+        volumeMlnUsd = try? container.decodeIfPresent(FlexValue.self, forKey: .volumeMlnUsd)?.double
+        volumeLots = try? container.decodeIfPresent(FlexValue.self, forKey: .volumeLots)?.double
+        reward = try? container.decodeIfPresent(FlexValue.self, forKey: .reward)?.double
+        rewardUsd = try? container.decodeIfPresent(FlexValue.self, forKey: .rewardUsd)?.double
+        ordersCount = try? container.decodeIfPresent(FlexValue.self, forKey: .ordersCount)?.int
     }
 }
 
@@ -261,10 +261,10 @@ struct RewardsResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = try container.decodeIfPresent([RewardItem].self, forKey: .data)
+        data = try? container.decodeIfPresent([RewardItem].self, forKey: .data)
             ?? container.decodeIfPresent([RewardItem].self, forKey: .results)
             ?? []
-        totals = try container.decodeIfPresent(RewardsTotals.self, forKey: .totals)
+        totals = try? container.decodeIfPresent(RewardsTotals.self, forKey: .totals)
     }
 }
 
@@ -291,13 +291,13 @@ struct RewardByDay: Decodable, Identifiable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        amount = try container.decodeIfPresent(FlexValue.self, forKey: .amount)?.double
-        volumeMlnUsd = try container.decodeIfPresent(FlexValue.self, forKey: .volumeMlnUsd)?.double
-        volumeLots = try container.decodeIfPresent(FlexValue.self, forKey: .volumeLots)?.double
-        reward = try container.decodeIfPresent(FlexValue.self, forKey: .reward)?.double
-        rewardUsd = try container.decodeIfPresent(FlexValue.self, forKey: .rewardUsd)?.double
-        ordersCount = try container.decodeIfPresent(FlexValue.self, forKey: .ordersCount)?.int
-        rewardDate = try container.decodeIfPresent(FlexValue.self, forKey: .rewardDate)?.string
+        amount = try? container.decodeIfPresent(FlexValue.self, forKey: .amount)?.double
+        volumeMlnUsd = try? container.decodeIfPresent(FlexValue.self, forKey: .volumeMlnUsd)?.double
+        volumeLots = try? container.decodeIfPresent(FlexValue.self, forKey: .volumeLots)?.double
+        reward = try? container.decodeIfPresent(FlexValue.self, forKey: .reward)?.double
+        rewardUsd = try? container.decodeIfPresent(FlexValue.self, forKey: .rewardUsd)?.double
+        ordersCount = try? container.decodeIfPresent(FlexValue.self, forKey: .ordersCount)?.int
+        rewardDate = try? container.decodeIfPresent(FlexValue.self, forKey: .rewardDate)?.string
     }
 
     var id: String { rewardDate ?? "\(rewardUsd ?? 0)" }
@@ -314,10 +314,10 @@ struct ByDayResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = try container.decodeIfPresent([RewardByDay].self, forKey: .data)
+        data = try? container.decodeIfPresent([RewardByDay].self, forKey: .data)
             ?? container.decodeIfPresent([RewardByDay].self, forKey: .results)
             ?? []
-        totals = try container.decodeIfPresent(RewardsTotals.self, forKey: .totals)
+        totals = try? container.decodeIfPresent(RewardsTotals.self, forKey: .totals)
     }
 }
 
@@ -364,23 +364,23 @@ struct ClientItem: Decodable, Identifiable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        partnerAccount = try container.decodeIfPresent(FlexValue.self, forKey: .partnerAccount)?.string
-        clientUid = try container.decodeIfPresent(FlexValue.self, forKey: .clientUid)?.string
-        regDate = try container.decodeIfPresent(FlexValue.self, forKey: .regDate)?.string
-        clientCountry = try container.decodeIfPresent(FlexValue.self, forKey: .clientCountry)?.string
-        volumeLots = try container.decodeIfPresent(FlexValue.self, forKey: .volumeLots)?.double
-        volumeMlnUsd = try container.decodeIfPresent(FlexValue.self, forKey: .volumeMlnUsd)?.double
-        rewardUsd = try container.decodeIfPresent(FlexValue.self, forKey: .rewardUsd)?.double
-        tradeFn = try container.decodeIfPresent(FlexValue.self, forKey: .tradeFn)?.string
-        clientStatus = try container.decodeIfPresent(FlexValue.self, forKey: .clientStatus)?.string
-        kycPassed = try container.decodeIfPresent(FlexValue.self, forKey: .kycPassed)?.bool
-        ftdReceived = try container.decodeIfPresent(FlexValue.self, forKey: .ftdReceived)?.bool
-        fttMade = try container.decodeIfPresent(FlexValue.self, forKey: .fttMade)?.bool
-        clientBalance = try container.decodeIfPresent(FlexValue.self, forKey: .clientBalance)?.double
-        clientEquity = try container.decodeIfPresent(FlexValue.self, forKey: .clientEquity)?.double
-        depositAmount = try container.decodeIfPresent(FlexValue.self, forKey: .depositAmount)?.double
-        ftdAmount = try container.decodeIfPresent(FlexValue.self, forKey: .ftdAmount)?.double
-        comment = try container.decodeIfPresent(FlexValue.self, forKey: .comment)?.string
+        partnerAccount = try? container.decodeIfPresent(FlexValue.self, forKey: .partnerAccount)?.string
+        clientUid = try? container.decodeIfPresent(FlexValue.self, forKey: .clientUid)?.string
+        regDate = try? container.decodeIfPresent(FlexValue.self, forKey: .regDate)?.string
+        clientCountry = try? container.decodeIfPresent(FlexValue.self, forKey: .clientCountry)?.string
+        volumeLots = try? container.decodeIfPresent(FlexValue.self, forKey: .volumeLots)?.double
+        volumeMlnUsd = try? container.decodeIfPresent(FlexValue.self, forKey: .volumeMlnUsd)?.double
+        rewardUsd = try? container.decodeIfPresent(FlexValue.self, forKey: .rewardUsd)?.double
+        tradeFn = try? container.decodeIfPresent(FlexValue.self, forKey: .tradeFn)?.string
+        clientStatus = try? container.decodeIfPresent(FlexValue.self, forKey: .clientStatus)?.string
+        kycPassed = try? container.decodeIfPresent(FlexValue.self, forKey: .kycPassed)?.bool
+        ftdReceived = try? container.decodeIfPresent(FlexValue.self, forKey: .ftdReceived)?.bool
+        fttMade = try? container.decodeIfPresent(FlexValue.self, forKey: .fttMade)?.bool
+        clientBalance = try? container.decodeIfPresent(FlexValue.self, forKey: .clientBalance)?.double
+        clientEquity = try? container.decodeIfPresent(FlexValue.self, forKey: .clientEquity)?.double
+        depositAmount = try? container.decodeIfPresent(FlexValue.self, forKey: .depositAmount)?.double
+        ftdAmount = try? container.decodeIfPresent(FlexValue.self, forKey: .ftdAmount)?.double
+        comment = try? container.decodeIfPresent(FlexValue.self, forKey: .comment)?.string
     }
 
     var id: String { clientUid ?? partnerAccount ?? UUID().uuidString }
@@ -396,10 +396,10 @@ struct ClientsResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = try container.decodeIfPresent([ClientItem].self, forKey: .data)
+        data = try? container.decodeIfPresent([ClientItem].self, forKey: .data)
             ?? container.decodeIfPresent([ClientItem].self, forKey: .results)
             ?? []
-        totals = try container.decodeIfPresent(RewardsTotals.self, forKey: .totals)
+        totals = try? container.decodeIfPresent(RewardsTotals.self, forKey: .totals)
     }
 }
 
@@ -424,12 +424,12 @@ struct PartnerLink: Decodable, Identifiable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        rewardSchema = try container.decodeIfPresent(FlexValue.self, forKey: .rewardSchema)?.string
-        linkCode = try container.decodeIfPresent(FlexValue.self, forKey: .linkCode)?.string
-        isDefault = try container.decodeIfPresent(FlexValue.self, forKey: .isDefault)?.bool
-        isBlocked = try container.decodeIfPresent(FlexValue.self, forKey: .isBlocked)?.bool
-        isCustom = try container.decodeIfPresent(FlexValue.self, forKey: .isCustom)?.bool
-        partnerAccount = try container.decodeIfPresent(FlexValue.self, forKey: .partnerAccount)?.string
+        rewardSchema = try? container.decodeIfPresent(FlexValue.self, forKey: .rewardSchema)?.string
+        linkCode = try? container.decodeIfPresent(FlexValue.self, forKey: .linkCode)?.string
+        isDefault = try? container.decodeIfPresent(FlexValue.self, forKey: .isDefault)?.bool
+        isBlocked = try? container.decodeIfPresent(FlexValue.self, forKey: .isBlocked)?.bool
+        isCustom = try? container.decodeIfPresent(FlexValue.self, forKey: .isCustom)?.bool
+        partnerAccount = try? container.decodeIfPresent(FlexValue.self, forKey: .partnerAccount)?.string
     }
 
     var id: String { linkCode ?? UUID().uuidString }
@@ -445,10 +445,10 @@ struct LinksResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = try container.decodeIfPresent([PartnerLink].self, forKey: .data)
+        data = try? container.decodeIfPresent([PartnerLink].self, forKey: .data)
             ?? container.decodeIfPresent([PartnerLink].self, forKey: .results)
             ?? []
-        total = try container.decodeIfPresent(FlexValue.self, forKey: .total)?.int
+        total = try? container.decodeIfPresent(FlexValue.self, forKey: .total)?.int
     }
 }
 
@@ -466,11 +466,11 @@ struct DefaultLink: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        fullDefaultLink = try container.decodeIfPresent(FlexValue.self, forKey: .fullDefaultLink)?.string
-        domain = try container.decodeIfPresent(FlexValue.self, forKey: .domain)?.string
-        code = try container.decodeIfPresent(FlexValue.self, forKey: .code)?.string
-        path = try container.decodeIfPresent(FlexValue.self, forKey: .path)?.string
-        url = try container.decodeIfPresent(FlexValue.self, forKey: .url)?.string
+        fullDefaultLink = try? container.decodeIfPresent(FlexValue.self, forKey: .fullDefaultLink)?.string
+        domain = try? container.decodeIfPresent(FlexValue.self, forKey: .domain)?.string
+        code = try? container.decodeIfPresent(FlexValue.self, forKey: .code)?.string
+        path = try? container.decodeIfPresent(FlexValue.self, forKey: .path)?.string
+        url = try? container.decodeIfPresent(FlexValue.self, forKey: .url)?.string
     }
 
     var displayLink: String? {
@@ -498,13 +498,13 @@ struct CampaignLink: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        link = try container.decodeIfPresent(FlexValue.self, forKey: .link)?.string
-        platform = try container.decodeIfPresent(FlexValue.self, forKey: .platform)?.string
-        os = try container.decodeIfPresent(FlexValue.self, forKey: .os)?.string
-        tags = try container.decodeIfPresent([String].self, forKey: .tags)
-        linkCode = try container.decodeIfPresent(FlexValue.self, forKey: .linkCode)?.string
-        isBlocked = try container.decodeIfPresent(FlexValue.self, forKey: .isBlocked)?.bool
-        isCustom = try container.decodeIfPresent(FlexValue.self, forKey: .isCustom)?.bool
+        link = try? container.decodeIfPresent(FlexValue.self, forKey: .link)?.string
+        platform = try? container.decodeIfPresent(FlexValue.self, forKey: .platform)?.string
+        os = try? container.decodeIfPresent(FlexValue.self, forKey: .os)?.string
+        tags = try? container.decodeIfPresent([String].self, forKey: .tags)
+        linkCode = try? container.decodeIfPresent(FlexValue.self, forKey: .linkCode)?.string
+        isBlocked = try? container.decodeIfPresent(FlexValue.self, forKey: .isBlocked)?.bool
+        isCustom = try? container.decodeIfPresent(FlexValue.self, forKey: .isCustom)?.bool
     }
 }
 
@@ -533,15 +533,15 @@ struct Campaign: Decodable, Identifiable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        campaignCode = try container.decodeIfPresent(FlexValue.self, forKey: .campaignCode)?.string
-        title = try container.decodeIfPresent(FlexValue.self, forKey: .title)?.string
-        linkCount = try container.decodeIfPresent(FlexValue.self, forKey: .linkCount)?.int
-        archived = try container.decodeIfPresent(FlexValue.self, forKey: .archived)?.bool
-        baseLink = try container.decodeIfPresent(FlexValue.self, forKey: .baseLink)?.string
-        linkCode = try container.decodeIfPresent(FlexValue.self, forKey: .linkCode)?.string
-        created = try container.decodeIfPresent(FlexValue.self, forKey: .created)?.string
-        rewardSchema = try container.decodeIfPresent(FlexValue.self, forKey: .rewardSchema)?.string
-        links = try container.decodeIfPresent([CampaignLink].self, forKey: .links)
+        campaignCode = try? container.decodeIfPresent(FlexValue.self, forKey: .campaignCode)?.string
+        title = try? container.decodeIfPresent(FlexValue.self, forKey: .title)?.string
+        linkCount = try? container.decodeIfPresent(FlexValue.self, forKey: .linkCount)?.int
+        archived = try? container.decodeIfPresent(FlexValue.self, forKey: .archived)?.bool
+        baseLink = try? container.decodeIfPresent(FlexValue.self, forKey: .baseLink)?.string
+        linkCode = try? container.decodeIfPresent(FlexValue.self, forKey: .linkCode)?.string
+        created = try? container.decodeIfPresent(FlexValue.self, forKey: .created)?.string
+        rewardSchema = try? container.decodeIfPresent(FlexValue.self, forKey: .rewardSchema)?.string
+        links = try? container.decodeIfPresent([CampaignLink].self, forKey: .links)
     }
 
     var id: String { campaignCode ?? title ?? UUID().uuidString }
@@ -556,7 +556,7 @@ struct CampaignsResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = try container.decodeIfPresent([Campaign].self, forKey: .data)
+        data = try? container.decodeIfPresent([Campaign].self, forKey: .data)
             ?? container.decodeIfPresent([Campaign].self, forKey: .results)
             ?? []
     }
@@ -589,15 +589,15 @@ struct RebateGroup: Decodable, Identifiable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        id = try container.decodeIfPresent(FlexValue.self, forKey: .id)?.int
-        partnerUid = try container.decodeIfPresent(FlexValue.self, forKey: .partnerUid)?.string
-        groupTitle = try container.decodeIfPresent(FlexValue.self, forKey: .groupTitle)?.string
-        groupType = try container.decodeIfPresent(FlexValue.self, forKey: .groupType)?.string
-        clientsCount = try container.decodeIfPresent(FlexValue.self, forKey: .clientsCount)?.int
-        rebatePercent = try container.decodeIfPresent(FlexValue.self, forKey: .rebatePercent)?.double
-        created = try container.decodeIfPresent(FlexValue.self, forKey: .created)?.string
-        isDefault = try container.decodeIfPresent(FlexValue.self, forKey: .isDefault)?.bool
-        rebatePeriod = try container.decodeIfPresent(FlexValue.self, forKey: .rebatePeriod)?.string
+        id = try? container.decodeIfPresent(FlexValue.self, forKey: .id)?.int
+        partnerUid = try? container.decodeIfPresent(FlexValue.self, forKey: .partnerUid)?.string
+        groupTitle = try? container.decodeIfPresent(FlexValue.self, forKey: .groupTitle)?.string
+        groupType = try? container.decodeIfPresent(FlexValue.self, forKey: .groupType)?.string
+        clientsCount = try? container.decodeIfPresent(FlexValue.self, forKey: .clientsCount)?.int
+        rebatePercent = try? container.decodeIfPresent(FlexValue.self, forKey: .rebatePercent)?.double
+        created = try? container.decodeIfPresent(FlexValue.self, forKey: .created)?.string
+        isDefault = try? container.decodeIfPresent(FlexValue.self, forKey: .isDefault)?.bool
+        rebatePeriod = try? container.decodeIfPresent(FlexValue.self, forKey: .rebatePeriod)?.string
     }
 
     var listID: String {
@@ -615,7 +615,7 @@ struct RebateGroupsResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = try container.decodeIfPresent([RebateGroup].self, forKey: .data)
+        data = try? container.decodeIfPresent([RebateGroup].self, forKey: .data)
             ?? container.decodeIfPresent([RebateGroup].self, forKey: .results)
             ?? []
     }
@@ -657,21 +657,21 @@ struct AutoRebate: Decodable, Identifiable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        id = try container.decodeIfPresent(FlexValue.self, forKey: .id)?.int
-        date = try container.decodeIfPresent(FlexValue.self, forKey: .date)?.string
-        clientsCount = try container.decodeIfPresent(FlexValue.self, forKey: .clientsCount)?.int
-        clientsApprovedCount = try container.decodeIfPresent(FlexValue.self, forKey: .clientsApprovedCount)?.int
-        clientsRejectedCount = try container.decodeIfPresent(FlexValue.self, forKey: .clientsRejectedCount)?.int
-        rewardUsd = try container.decodeIfPresent(FlexValue.self, forKey: .rewardUsd)?.double
-        topayRebateUsd = try container.decodeIfPresent(FlexValue.self, forKey: .topayRebateUsd)?.double
-        status = try container.decodeIfPresent(FlexValue.self, forKey: .status)?.string
-        rejectedRebateUsd = try container.decodeIfPresent(FlexValue.self, forKey: .rejectedRebateUsd)?.double
-        errorRebateUsd = try container.decodeIfPresent(FlexValue.self, forKey: .errorRebateUsd)?.double
-        processedRebateUsd = try container.decodeIfPresent(FlexValue.self, forKey: .processedRebateUsd)?.double
-        groupId = try container.decodeIfPresent(FlexValue.self, forKey: .groupId)?.int
-        groupName = try container.decodeIfPresent(FlexValue.self, forKey: .groupName)?.string
-        clientsPendingCount = try container.decodeIfPresent(FlexValue.self, forKey: .clientsPendingCount)?.int
-        pendingRewardUsd = try container.decodeIfPresent(FlexValue.self, forKey: .pendingRewardUsd)?.double
+        id = try? container.decodeIfPresent(FlexValue.self, forKey: .id)?.int
+        date = try? container.decodeIfPresent(FlexValue.self, forKey: .date)?.string
+        clientsCount = try? container.decodeIfPresent(FlexValue.self, forKey: .clientsCount)?.int
+        clientsApprovedCount = try? container.decodeIfPresent(FlexValue.self, forKey: .clientsApprovedCount)?.int
+        clientsRejectedCount = try? container.decodeIfPresent(FlexValue.self, forKey: .clientsRejectedCount)?.int
+        rewardUsd = try? container.decodeIfPresent(FlexValue.self, forKey: .rewardUsd)?.double
+        topayRebateUsd = try? container.decodeIfPresent(FlexValue.self, forKey: .topayRebateUsd)?.double
+        status = try? container.decodeIfPresent(FlexValue.self, forKey: .status)?.string
+        rejectedRebateUsd = try? container.decodeIfPresent(FlexValue.self, forKey: .rejectedRebateUsd)?.double
+        errorRebateUsd = try? container.decodeIfPresent(FlexValue.self, forKey: .errorRebateUsd)?.double
+        processedRebateUsd = try? container.decodeIfPresent(FlexValue.self, forKey: .processedRebateUsd)?.double
+        groupId = try? container.decodeIfPresent(FlexValue.self, forKey: .groupId)?.int
+        groupName = try? container.decodeIfPresent(FlexValue.self, forKey: .groupName)?.string
+        clientsPendingCount = try? container.decodeIfPresent(FlexValue.self, forKey: .clientsPendingCount)?.int
+        pendingRewardUsd = try? container.decodeIfPresent(FlexValue.self, forKey: .pendingRewardUsd)?.double
     }
 
     var listID: String {
@@ -689,7 +689,7 @@ struct AutoRebatesResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        data = try container.decodeIfPresent([AutoRebate].self, forKey: .data)
+        data = try? container.decodeIfPresent([AutoRebate].self, forKey: .data)
             ?? container.decodeIfPresent([AutoRebate].self, forKey: .results)
             ?? []
     }
@@ -709,8 +709,8 @@ struct AffiliationResponse: Decodable {
 
     init(from decoder: Decoder) throws {
         let container = try decoder.container(keyedBy: CodingKeys.self)
-        affiliation = try container.decodeIfPresent(FlexValue.self, forKey: .affiliation)?.bool
-        accounts = try container.decodeIfPresent([String].self, forKey: .accounts)
-        clientUid = try container.decodeIfPresent(FlexValue.self, forKey: .clientUid)?.string
+        affiliation = try? container.decodeIfPresent(FlexValue.self, forKey: .affiliation)?.bool
+        accounts = try? container.decodeIfPresent([String].self, forKey: .accounts)
+        clientUid = try? container.decodeIfPresent(FlexValue.self, forKey: .clientUid)?.string
     }
 }
